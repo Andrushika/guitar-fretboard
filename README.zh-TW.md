@@ -24,37 +24,37 @@
   <img src="docs/images/question.png" width="31%" alt="答錯時，會一格一格推給你看">
 </p>
 
-## 可以做什麼
+## 功能
 
-| 模式 | 做什麼 |
+| 模式 | 說明 |
 |---|---|
-| **Show** | 整個指板的每一個音。音名、升降音、聲音都可以開關；把音名關掉之後，點哪一格就只顯示那一格，拿來自己默背剛好。 |
-| **Test** | 選好要考的弦和格數範圍，看位置答音名，或是看音名在指定的弦上找位置。 |
+| **Show** | 顯示整個指板的音名，音名、升降音、聲音都能開關。關掉音名時，點一格只顯示那一格。 |
+| **Test** | 選擇要考的弦和格數範圍，看位置答音名，或看音名找位置。 |
 
-幾個讓練習比較記得住的設計：
+練習設計：
 
-- **答錯的會再考。** 答錯的音，隔兩題之後會再出現一次。
-- **速度也算數。** 同一個位置要又快又對地答對三次，才會變成綠色。
-- **教你怎麼推。** 答錯的時候，會從最近的空弦或第 12 格一格一格推給你看，例如上圖的 `D12 C10 B9 A7`。
+- **答錯會再考**：答錯的音隔兩題後再出現。
+- **速度也算**：同一個位置要快速答對三次，才算熟練。
+- **提示推法**：答錯時，從最近的空弦或第 12 格推到答案，例如 `D12 C10 B9 A7`。
 
-手機、電腦都能用，沒有網路也能開；加到主畫面之後，用起來就跟一般 App 一樣！練習紀錄只存在你的瀏覽器裡。
+支援手機和電腦，可離線使用，也能加到主畫面。練習紀錄只存在瀏覽器裡。
 
-## 自己跑起來
+## 在本機執行
 
 ```sh
 npm install
 npm run dev
 ```
 
-| 指令 | 做什麼 |
+| 指令 | 說明 |
 |---|---|
-| `npm test` | 跑單元測試（音名計算和出題邏輯） |
+| `npm test` | 單元測試（音名計算、出題邏輯） |
 | `npm run build` | 型別檢查並建置到 `dist/` |
-| `npm run shots` | 用手機和電腦的尺寸把建置好的 App 點過一輪，並存下截圖 |
+| `npm run shots` | 用手機和電腦尺寸操作建置後的 App 並存下截圖 |
 
-## 怎麼做的
+## 技術架構
 
-React、TypeScript 和 Vite，沒有後端。練習紀錄存在 `localStorage`，再透過 service worker 快取整個 App，所以離線也打得開。每次 push 到 `main`，[GitHub Actions](.github/workflows/deploy.yml) 會自動跑測試、建置，然後發佈到 [bits.andrushika.com/fretboard](https://bits.andrushika.com/fretboard/)。
+React、TypeScript、Vite，沒有後端。練習紀錄存在 `localStorage`，service worker 負責離線快取。push 到 `main` 後，[GitHub Actions](.github/workflows/deploy.yml) 會測試、建置並發佈到 [bits.andrushika.com/fretboard](https://bits.andrushika.com/fretboard/)。
 
 ## 授權
 
