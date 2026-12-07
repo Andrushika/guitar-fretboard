@@ -1,6 +1,6 @@
 // Offline cache. Pages: network first (so new versions arrive), cache as fallback.
 // Hashed assets: cache first (their names change when their content does).
-const CACHE = 'fretboard-memory-v1';
+const CACHE = 'fretboard-memory-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icons/icon.svg'])));
