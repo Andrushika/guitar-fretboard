@@ -5,9 +5,11 @@
 <h1 align="center">Fretboard</h1>
 
 <p align="center">
-  Learn every note on the guitar neck, then test yourself until you know them.<br>
+  Learn every note on the guitar neck, then quiz yourself until you know them all!<br>
   <a href="https://bits.andrushika.com/fretboard/"><b>Open the app</b></a>
 </p>
+
+<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p align="center">
   <a href="https://github.com/Andrushika/guitar-fretboard/actions/workflows/deploy.yml"><img src="https://github.com/Andrushika/guitar-fretboard/actions/workflows/deploy.yml/badge.svg" alt="Deploy status"></a>
@@ -34,7 +36,7 @@ A few things that make the practice stick:
 - **Speed counts.** A spot only turns green after you answer it right, quickly, three times.
 - **It shows the way.** A miss shows how to count from the nearest open string or 12th fret, like `D12 C10 B9 A7` above.
 
-It works on phone and computer, even offline. Add it to your home screen to use it like an app. Your progress stays in your browser.
+It works on phone and computer, even offline. Add it to your home screen and it opens just like an app! Your progress stays in your browser.
 
 ## Run it yourself
 
