@@ -23,7 +23,7 @@
 
 ## What it does
 
-| | |
+| Mode | What you do |
 |---|---|
 | **Show** | The whole neck with every note. Turn names, sharps/flats and sound on or off. With names off, tap a fret to check just that one. |
 | **Test** | Pick the strings and frets you want, then name the note at a dot, or find a note on a string. |
