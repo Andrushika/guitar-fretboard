@@ -15,6 +15,7 @@
   <a href="https://github.com/Andrushika/guitar-fretboard/actions/workflows/deploy.yml"><img src="https://github.com/Andrushika/guitar-fretboard/actions/workflows/deploy.yml/badge.svg" alt="部署狀態"></a>
   <img src="https://img.shields.io/badge/works-offline-2f8a55" alt="可離線使用">
   <img src="https://img.shields.io/badge/TypeScript-React-3178c6" alt="TypeScript 與 React">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f8a55" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -54,3 +55,7 @@ npm run dev
 ## 怎麼做的
 
 React、TypeScript 和 Vite，沒有後端。練習紀錄存在 `localStorage`，再透過 service worker 快取整個 App，所以離線也打得開。每次 push 到 `main`，[GitHub Actions](.github/workflows/deploy.yml) 會自動跑測試、建置，然後發佈到 [bits.andrushika.com/fretboard](https://bits.andrushika.com/fretboard/)。
+
+## 授權
+
+MIT，詳見 [LICENSE](LICENSE)。

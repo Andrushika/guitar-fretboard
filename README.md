@@ -15,6 +15,7 @@
   <a href="https://github.com/Andrushika/guitar-fretboard/actions/workflows/deploy.yml"><img src="https://github.com/Andrushika/guitar-fretboard/actions/workflows/deploy.yml/badge.svg" alt="Deploy status"></a>
   <img src="https://img.shields.io/badge/works-offline-2f8a55" alt="Works offline">
   <img src="https://img.shields.io/badge/TypeScript-React-3178c6" alt="TypeScript and React">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f8a55" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -54,3 +55,7 @@ npm run dev
 ## How it's built
 
 React, TypeScript and Vite, with no backend. Progress is saved in `localStorage`, and a service worker caches the app so it opens offline. Every push to `main` is tested, built and published to [bits.andrushika.com/fretboard](https://bits.andrushika.com/fretboard/) by [GitHub Actions](.github/workflows/deploy.yml).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
