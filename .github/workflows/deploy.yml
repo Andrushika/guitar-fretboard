@@ -1,0 +1,47 @@
+# On every push to main: test, build, and publish to https://bits.andrushika.com/fretboard/
+# by copying the build into the fretboard/ folder of the Andrushika/bits repo (its GitHub Pages site).
+# Needs the BITS_DEPLOY_KEY secret: the private half of a write deploy key on Andrushika/bits.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Publish to bits.andrushika.com/fretboard
+        env:
+          DEPLOY_KEY: ${{ secrets.BITS_DEPLOY_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+          git clone --depth 1 git@github.com:Andrushika/bits.git site
+          rm -rf site/fretboard
+          cp -R dist site/fretboard
+          cd site
+          git add -A fretboard
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Fretboard: deploy ${GITHUB_SHA::7}"
+          git push
